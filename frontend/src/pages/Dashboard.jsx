@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import '../styles/global.css';
 import '../styles/Dashboard.css';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 function Dashboard() {
   const [user, setUser] = useState(null);
   const [favourites, setFavourites] = useState([]);
@@ -36,7 +38,7 @@ function Dashboard() {
       }
 
       try {
-        const response = await fetch('http://localhost:3000/favourites', {
+        const response = await fetch(`${API_URL}/favourites`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         
@@ -86,7 +88,7 @@ function Dashboard() {
 
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:3000/favourites', {
+      const response = await fetch(`${API_URL}/favourites`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -117,7 +119,7 @@ function Dashboard() {
     setLoading(true);
 
     try {
-      const response = await fetch(`http://localhost:3000/favourites/${favPropertyId}`, {
+      const response = await fetch(`${API_URL}/favourites/${favPropertyId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

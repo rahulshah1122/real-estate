@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import '../styles/global.css';
 import '../styles/Login.css';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -62,7 +64,7 @@ function Login() {
       : { email, password, name, role };
 
     try {
-      const response = await fetch(`http://localhost:3000${endpoint}`, {
+      const response = await fetch(`${API_URL}/auth/${isLogin ? 'login' : 'register'}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
